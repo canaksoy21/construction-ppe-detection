@@ -7,7 +7,7 @@ Upload a construction-site photograph and the application detects people, person
 equipment (helmet, vest, gloves, boots, goggles) and missing-PPE violations, drawing bounding boxes
 with class labels and confidence scores.
 
-**Live application:** _(Streamlit Community Cloud link — added after deployment)_
+**Live application:** <https://construction-ppe-detection-ajmajc4fgdr4ccq4soukts.streamlit.app/>
 
 ## Model
 
