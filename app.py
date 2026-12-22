@@ -9,7 +9,6 @@ import io
 import time
 from pathlib import Path
 
-import numpy as np
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
@@ -100,7 +99,8 @@ image = Image.open(uploaded).convert("RGB")
 # Inference
 # --------------------------------------------------------------------------------------
 start = time.perf_counter()
-results = model.predict(np.array(image), conf=conf, iou=iou, imgsz=imgsz, verbose=False)[0]
+# Pass the PIL image itself: Ultralytics expects BGR for numpy arrays and converts PIL for us
+results = model.predict(image, conf=conf, iou=iou, imgsz=imgsz, verbose=False)[0]
 elapsed_ms = (time.perf_counter() - start) * 1000
 
 annotated = Image.fromarray(results.plot()[:, :, ::-1])  # BGR -> RGB
